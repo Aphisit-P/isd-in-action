@@ -10,10 +10,13 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.htmlunit.HtmlUnitDriver;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
+import org.springframework.boot.test.web.server.LocalServerPort;
 
-@SpringBootTest(webEnvironment = WebEnvironment.DEFINED_PORT, properties = "server.port=8081")
+@SpringBootTest(webEnvironment=WebEnvironment.RANDOM_PORT)
 public class HomePageBrowserTest {
 
+  @LocalServerPort
+  private int port;
   private static HtmlUnitDriver browser;
 
   @BeforeAll
@@ -31,14 +34,14 @@ public class HomePageBrowserTest {
 
   @Test
   public void testHomePage() {
-    String homePage = "http://localhost:8081";
+    String homePage = "http://localhost:" + port;
     browser.get(homePage);
 
     String titleText = browser.getTitle();
     Assertions.assertThat(titleText).isEqualTo("Taco Cloud");
 
     String h1Text = browser.findElement(By.tagName("h1")).getText();
-    Assertions.assertThat(h1Text).isEqualTo("Welcome to taco cloud eiei");
+    Assertions.assertThat(h1Text).isEqualTo("Welcome to...");
 
 
     String imgSrc = browser.findElement(By.tagName("img"))

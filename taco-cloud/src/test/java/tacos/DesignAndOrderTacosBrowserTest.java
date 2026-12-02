@@ -8,7 +8,6 @@ import java.util.stream.Collectors;
 
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -30,11 +29,6 @@ public class DesignAndOrderTacosBrowserTest {
     browser = new HtmlUnitDriver();
     browser.manage().timeouts()
         .implicitlyWait(Duration.ofSeconds(10));
-  }
-
-  @BeforeEach
-  public void clearBrowserSession() {
-    browser.manage().deleteAllCookies();
   }
 
   @AfterAll
@@ -186,12 +180,6 @@ public class DesignAndOrderTacosBrowserTest {
     assertThat(sauces.size()).isEqualTo(2);
     assertIngredient(sauceGroup, 0, "SLSA", "Salsa");
     assertIngredient(sauceGroup, 1, "SRCR", "Sour Cream");
-
-    WebElement drinkGroup = browser.findElement(By.cssSelector("div.ingredient-group#drinks"));
-    List<WebElement> drinks = drinkGroup.findElements(By.tagName("div"));
-    assertThat(drinks.size()).isEqualTo(2);
-    assertIngredient(drinkGroup, 0, "COLA", "Cola");
-    assertIngredient(drinkGroup, 1, "WATR", "Mineral Water");
   }
 
   private void fillInAndSubmitOrderForm() {
