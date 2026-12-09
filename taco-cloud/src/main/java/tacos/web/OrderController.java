@@ -35,7 +35,6 @@ public class OrderController {
   public String orderForm(
       @AuthenticationPrincipal User user,
       @ModelAttribute TacoOrder order) {
-
     if (order.getDeliveryName() == null) {
       order.setDeliveryName(user.getFullname());
     }

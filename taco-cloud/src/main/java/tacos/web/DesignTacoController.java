@@ -1,5 +1,6 @@
 package tacos.web;
 
+import java.security.Principal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -20,10 +21,8 @@ import tacos.Ingredient;
 import tacos.Ingredient.Type;
 import tacos.TacoOrder;
 import tacos.Taco;
-import tacos.data.IngredientRepository;
-
-import java.security.Principal;
 import tacos.User;
+import tacos.data.IngredientRepository;
 import tacos.data.UserRepository;
 
 @Slf4j
