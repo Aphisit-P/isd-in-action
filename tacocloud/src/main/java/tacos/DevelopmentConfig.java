@@ -79,6 +79,13 @@ public class DevelopmentConfig {
               flourTortilla, cornTortilla, tomatoes,
               lettuce, salsa));
       tacoRepo.save(taco3);
+
+      Taco taco4 = new Taco();
+      taco4.setName("Cheesy Fiesta");
+      taco4.setIngredients(Arrays.asList(
+              flourTortilla, groundBeef, tomatoes,
+              lettuce, cheddar, salsa));
+      tacoRepo.save(taco4);
     };
   }
   

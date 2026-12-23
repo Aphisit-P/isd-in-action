@@ -1,7 +1,9 @@
 package tacos.web.api;
 
-import org.springframework.dao.EmptyResultDataAccessException;
+import jakarta.validation.Valid;
+
 import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -20,10 +22,10 @@ import tacos.data.OrderRepository;
 @RestController
 @RequestMapping(path="/api/orders",
                 produces="application/json")
-@CrossOrigin(origins="http://tacocloud:8080")
+@CrossOrigin(origins="http://localhost:8080")
 public class OrderApiController {
 
-  private OrderRepository repo;
+  private final OrderRepository repo;
 
   public OrderApiController(OrderRepository repo) {
     this.repo = repo;
@@ -36,14 +38,14 @@ public class OrderApiController {
 
   @PostMapping(consumes="application/json")
   @ResponseStatus(HttpStatus.CREATED)
-  public TacoOrder postOrder(@RequestBody TacoOrder order) {
+  public TacoOrder postOrder(@Valid @RequestBody TacoOrder order) {
     return repo.save(order);
   }
 
   @PutMapping(path="/{orderId}", consumes="application/json")
   public TacoOrder putOrder(
                         @PathVariable("orderId") Long orderId,
-                        @RequestBody TacoOrder order) {
+                        @Valid @RequestBody TacoOrder order) {
     order.setId(orderId);
     return repo.save(order);
   }
@@ -52,7 +54,8 @@ public class OrderApiController {
   public TacoOrder patchOrder(@PathVariable("orderId") Long orderId,
                           @RequestBody TacoOrder patch) {
 
-    TacoOrder order = repo.findById(orderId).get();
+    TacoOrder order = repo.findById(orderId)
+        .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
     if (patch.getDeliveryName() != null) {
       order.setDeliveryName(patch.getDeliveryName());
     }
@@ -83,9 +86,7 @@ public class OrderApiController {
   @DeleteMapping("/{orderId}")
   @ResponseStatus(HttpStatus.NO_CONTENT)
   public void deleteOrder(@PathVariable("orderId") Long orderId) {
-    try {
-      repo.deleteById(orderId);
-    } catch (EmptyResultDataAccessException e) {}
+    repo.deleteById(orderId);
   }
 
 }

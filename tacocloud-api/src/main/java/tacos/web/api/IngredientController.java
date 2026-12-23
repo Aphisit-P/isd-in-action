@@ -13,7 +13,7 @@ import tacos.data.IngredientRepository;
 @CrossOrigin(origins="http://localhost:8080")
 public class IngredientController {
 
-  private IngredientRepository repo;
+  private final IngredientRepository repo;
 
   public IngredientController(IngredientRepository repo) {
     this.repo = repo;
